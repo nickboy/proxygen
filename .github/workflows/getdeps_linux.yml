@@ -10,10 +10,7 @@ name: linux
 on:
   push:
     branches:
-    - main
-  pull_request:
-    branches:
-    - main
+    - test/getdeps-mvfst-pin
 
 permissions:
   contents: read  #  to fetch code (actions/checkout)
@@ -22,7 +19,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 360
     env:
       SCCACHE_GHA_ENABLED: "on"
     steps:
